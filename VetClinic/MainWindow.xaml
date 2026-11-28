@@ -10,6 +10,8 @@
         <Style x:Key="SearchBox" TargetType="TextBox" BasedOn="{StaticResource BaseTextBox}">
             <Setter Property="Width" Value="260"/>
             <Setter Property="Margin" Value="0,0,6,0"/>
+            <!-- підказка лише при наведенні мишею, щоб не закривала таблицю під час введення -->
+            <Setter Property="ToolTipService.ShowsToolTipOnKeyboardFocus" Value="False"/>
         </Style>
         <Style TargetType="CheckBox">
             <Setter Property="Margin" Value="12,0,0,0"/>
@@ -20,25 +22,28 @@
     <DockPanel>
         <StatusBar DockPanel.Dock="Bottom">
             <StatusBarItem>
-                <TextBlock x:Name="StatusText"/>
+                <TextBlock Text="{Binding StatusText}"/>
             </StatusBarItem>
         </StatusBar>
 
-        <TabControl x:Name="Tabs" Margin="6" SelectionChanged="Tabs_SelectionChanged">
+        <TabControl Margin="6" SelectedIndex="{Binding SelectedTab}">
 
             <!-- ===== Власники ===== -->
             <TabItem Header="Власники">
                 <DockPanel Margin="6">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
                         <TextBlock Text="Пошук:" Style="{StaticResource FieldLabel}"/>
-                        <TextBox x:Name="ClientSearch" Style="{StaticResource SearchBox}"
-                                 TextChanged="ClientSearch_TextChanged"
+                        <TextBox Style="{StaticResource SearchBox}"
+                                 Text="{Binding ClientSearch, UpdateSourceTrigger=PropertyChanged}"
                                  ToolTip="ПІБ, телефон, адреса або e-mail"/>
-                        <Button Content="Додати" Click="AddClient_Click"/>
-                        <Button Content="Редагувати" Click="EditClient_Click"/>
-                        <Button Content="Видалити" Click="DeleteClient_Click"/>
+                        <Button Content="Додати" Command="{Binding AddClientCommand}"/>
+                        <Button Content="Редагувати" Command="{Binding EditClientCommand}"/>
+                        <Button Content="Видалити" Command="{Binding DeleteClientCommand}"/>
                     </StackPanel>
-                    <DataGrid x:Name="ClientsGrid" MouseDoubleClick="EditClient_Click">
+                    <DataGrid ItemsSource="{Binding ClientsView}" SelectedItem="{Binding SelectedClient}">
+                        <DataGrid.InputBindings>
+                            <MouseBinding Gesture="LeftDoubleClick" Command="{Binding EditClientCommand}"/>
+                        </DataGrid.InputBindings>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="50"/>
                             <DataGridTextColumn Header="ПІБ" Binding="{Binding FullName}" Width="2*"/>
@@ -55,16 +60,19 @@
                 <DockPanel Margin="6">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
                         <TextBlock Text="Пошук:" Style="{StaticResource FieldLabel}"/>
-                        <TextBox x:Name="PetSearch" Style="{StaticResource SearchBox}"
-                                 TextChanged="PetSearch_TextChanged"
+                        <TextBox Style="{StaticResource SearchBox}"
+                                 Text="{Binding PetSearch, UpdateSourceTrigger=PropertyChanged}"
                                  ToolTip="Кличка, вид, порода або власник"/>
-                        <Button Content="Додати" Click="AddPet_Click"/>
-                        <Button Content="Редагувати" Click="EditPet_Click"/>
-                        <Button Content="Видалити" Click="DeletePet_Click"/>
-                        <Button Content="Записати на прийом" Click="BookVisit_Click"/>
-                        <Button Content="Історія прийомів" Click="PetHistory_Click"/>
+                        <Button Content="Додати" Command="{Binding AddPetCommand}"/>
+                        <Button Content="Редагувати" Command="{Binding EditPetCommand}"/>
+                        <Button Content="Видалити" Command="{Binding DeletePetCommand}"/>
+                        <Button Content="Записати на прийом" Command="{Binding BookVisitCommand}"/>
+                        <Button Content="Історія прийомів" Command="{Binding PetHistoryCommand}"/>
                     </StackPanel>
-                    <DataGrid x:Name="PetsGrid" MouseDoubleClick="EditPet_Click">
+                    <DataGrid ItemsSource="{Binding PetsView}" SelectedItem="{Binding SelectedPet}">
+                        <DataGrid.InputBindings>
+                            <MouseBinding Gesture="LeftDoubleClick" Command="{Binding EditPetCommand}"/>
+                        </DataGrid.InputBindings>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="50"/>
                             <DataGridTextColumn Header="Кличка" Binding="{Binding Name}" Width="*"/>
@@ -82,21 +90,25 @@
             </TabItem>
 
             <!-- ===== Прийоми ===== -->
-            <TabItem x:Name="VisitsTab" Header="Прийоми">
+            <TabItem Header="Прийоми">
                 <DockPanel Margin="6">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
                         <TextBlock Text="Пошук:" Style="{StaticResource FieldLabel}"/>
-                        <TextBox x:Name="VisitSearch" Style="{StaticResource SearchBox}"
-                                 TextChanged="VisitSearch_TextChanged"
+                        <TextBox Style="{StaticResource SearchBox}"
+                                 Text="{Binding VisitSearch, UpdateSourceTrigger=PropertyChanged}"
                                  ToolTip="Тварина, власник, лікар, скарга або діагноз"/>
-                        <Button Content="Додати" Click="AddVisit_Click"/>
-                        <Button Content="Редагувати" Click="EditVisit_Click"/>
-                        <Button Content="Видалити" Click="DeleteVisit_Click"/>
-                        <Button Content="Оплачено" Click="MarkPaid_Click" ToolTip="Позначити вибраний прийом як оплачений"/>
-                        <CheckBox x:Name="OnlyToday" Content="Лише сьогодні" Checked="VisitFilter_Changed" Unchecked="VisitFilter_Changed"/>
-                        <CheckBox x:Name="OnlyUnpaid" Content="Лише неоплачені" Checked="VisitFilter_Changed" Unchecked="VisitFilter_Changed"/>
+                        <Button Content="Додати" Command="{Binding AddVisitCommand}"/>
+                        <Button Content="Редагувати" Command="{Binding EditVisitCommand}"/>
+                        <Button Content="Видалити" Command="{Binding DeleteVisitCommand}"/>
+                        <Button Content="Оплачено" Command="{Binding MarkPaidCommand}"
+                                ToolTip="Позначити вибраний прийом як оплачений"/>
+                        <CheckBox Content="Лише сьогодні" IsChecked="{Binding OnlyToday}"/>
+                        <CheckBox Content="Лише неоплачені" IsChecked="{Binding OnlyUnpaid}"/>
                     </StackPanel>
-                    <DataGrid x:Name="VisitsGrid" MouseDoubleClick="EditVisit_Click">
+                    <DataGrid ItemsSource="{Binding VisitsView}" SelectedItem="{Binding SelectedVisit}">
+                        <DataGrid.InputBindings>
+                            <MouseBinding Gesture="LeftDoubleClick" Command="{Binding EditVisitCommand}"/>
+                        </DataGrid.InputBindings>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Дата і час" Binding="{Binding Date, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="120"/>
                             <DataGridTextColumn Header="Тварина" Binding="{Binding Pet.Name}" Width="90"/>
@@ -113,9 +125,9 @@
             </TabItem>
 
             <!-- ===== Статистика ===== -->
-            <TabItem x:Name="StatsTab" Header="Статистика">
+            <TabItem Header="Статистика">
                 <ScrollViewer Margin="6" VerticalScrollBarVisibility="Auto">
-                    <TextBlock x:Name="StatsText" FontSize="14" FontFamily="Consolas" Margin="10"/>
+                    <TextBlock Text="{Binding StatsText}" FontSize="14" FontFamily="Consolas" Margin="10"/>
                 </ScrollViewer>
             </TabItem>
         </TabControl>
