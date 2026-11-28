@@ -17,8 +17,8 @@ namespace VetClinic.Data
         private static readonly JsonSerializerOptions Options = new JsonSerializerOptions
         {
             WriteIndented = true,
-            // щоб кирилиця у файлі була читабельною
-            Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
+            // щоб кирилиця, «+» та апостроф у файлі були читабельними (без \u-кодів)
+            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         };
 
         /// <summary>Завантажує дані. Якщо файлу ще немає — створює демонстраційні дані.</summary>
