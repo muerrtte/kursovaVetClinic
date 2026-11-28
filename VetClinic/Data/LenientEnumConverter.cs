@@ -14,11 +14,15 @@ namespace VetClinic.Data
     {
         public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
-            if (reader.TokenType == JsonTokenType.Number && reader.TryGetInt32(out int number))
-                return (T)Enum.ToObject(typeof(T), number);
+            if (reader.TokenType == JsonTokenType.Number)
+            {
+                T fromNumber = reader.TryGetInt32(out int number) ? (T)Enum.ToObject(typeof(T), number) : default;
+                return Enum.IsDefined(fromNumber) ? fromNumber : default;
+            }
 
             string text = reader.GetString()?.Trim() ?? "";
-            if (Enum.TryParse(text, true, out T value))
+            // Enum.TryParse also accepts digits ("7"), so the result is checked with IsDefined
+            if (Enum.TryParse(text, true, out T value) && Enum.IsDefined(value))
                 return value;
 
             foreach (T candidate in Enum.GetValues<T>())

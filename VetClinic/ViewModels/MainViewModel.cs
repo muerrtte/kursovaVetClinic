@@ -76,8 +76,20 @@ namespace VetClinic.ViewModels
         public string VisitSearch
         {
             get => _visitSearch;
-            set { if (SetField(ref _visitSearch, value)) VisitsView.Refresh(); }
+            set
+            {
+                if (!SetField(ref _visitSearch, value)) return;
+                // typing another text in the search box leaves the "history of one pet" mode
+                if (_historyPet != null && value != _historyPet.Name) _historyPet = null;
+                VisitsView.Refresh();
+            }
         }
+
+        /// <summary>
+        /// Pet whose visit history is shown. The filter compares the object itself, not the name,
+        /// so pets with the same name do not get into each other's history.
+        /// </summary>
+        private Pet _historyPet;
 
         private bool _onlyToday;
         public bool OnlyToday
@@ -250,6 +262,8 @@ namespace VetClinic.ViewModels
             if (OnlyToday && visit.Date.Date != DateTime.Today) return false;
             if (OnlyUnpaid && visit.IsPaid) return false;
 
+            if (_historyPet != null) return visit.Pet == _historyPet;
+
             string query = VisitSearch.Trim();
             if (query.Length == 0) return true;
             return Contains(visit.Pet?.Name, query) || Contains(visit.Pet?.Client?.FullName, query) ||
@@ -332,13 +346,17 @@ namespace VetClinic.ViewModels
                 RemoveVisit(visit);
             pet.SetOwner(null);
             Pets.Remove(pet);
+            if (_historyPet == pet) _historyPet = null;
         }
 
         private void ShowPetHistory()
         {
+            Pet pet = SelectedPet;
             OnlyToday = false;
             OnlyUnpaid = false;
-            VisitSearch = SelectedPet.Name;
+            VisitSearch = pet.Name;
+            _historyPet = pet;
+            VisitsView.Refresh();
             SelectedTab = VisitsTab;
         }
 
