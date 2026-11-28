@@ -1,0 +1,72 @@
+<Window x:Class="VetClinic.Views.VisitWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Прийом" Width="520" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Window.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource BaseButton}"/>
+        <Style TargetType="TextBox" BasedOn="{StaticResource BaseTextBox}"/>
+        <Style x:Key="MultiLine" TargetType="TextBox" BasedOn="{StaticResource BaseTextBox}">
+            <Setter Property="Height" Value="54"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,4"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Margin" Value="0,4"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Тварина *" Style="{StaticResource FieldLabel}"/>
+        <ComboBox Grid.Row="0" Grid.Column="1" x:Name="PetBox"/>
+
+        <TextBlock Grid.Row="1" Text="Дата і час *" Style="{StaticResource FieldLabel}"/>
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+            <DatePicker x:Name="DateBox" Width="160"/>
+            <TextBox x:Name="TimeBox" Width="70" Margin="8,4,0,4" ToolTip="Час у форматі ГГ:ХХ, наприклад 14:30"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Text="Лікар *" Style="{StaticResource FieldLabel}"/>
+        <ComboBox Grid.Row="2" Grid.Column="1" x:Name="DoctorBox" IsEditable="True"/>
+
+        <TextBlock Grid.Row="3" Text="Скарга" Style="{StaticResource FieldLabel}" VerticalAlignment="Top"/>
+        <TextBox Grid.Row="3" Grid.Column="1" x:Name="ComplaintBox" Style="{StaticResource MultiLine}"/>
+
+        <TextBlock Grid.Row="4" Text="Діагноз" Style="{StaticResource FieldLabel}"/>
+        <TextBox Grid.Row="4" Grid.Column="1" x:Name="DiagnosisBox"/>
+
+        <TextBlock Grid.Row="5" Text="Лікування" Style="{StaticResource FieldLabel}" VerticalAlignment="Top"/>
+        <TextBox Grid.Row="5" Grid.Column="1" x:Name="TreatmentBox" Style="{StaticResource MultiLine}"/>
+
+        <TextBlock Grid.Row="6" Text="Вартість, грн" Style="{StaticResource FieldLabel}"/>
+        <TextBox Grid.Row="6" Grid.Column="1" x:Name="CostBox" Width="120" HorizontalAlignment="Left"/>
+
+        <CheckBox Grid.Row="7" Grid.Column="1" x:Name="PaidBox" Content="Оплачено" Margin="0,6"/>
+
+        <StackPanel Grid.Row="8" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Зберегти" IsDefault="True" Click="Save_Click"/>
+            <Button Content="Скасувати" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
