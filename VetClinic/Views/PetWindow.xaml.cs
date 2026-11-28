@@ -3,85 +3,86 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using VetClinic.Data;
+using VetClinic.Localization;
 using VetClinic.Models;
 
 namespace VetClinic.Views
 {
+    /// <summary>Dialog for adding and editing a pet.</summary>
     public partial class PetWindow : Window
     {
-        private static readonly string[] SpeciesList =
-            { "Собака", "Кіт", "Птах", "Гризун", "Кролик", "Рептилія", "Риба", "Інше" };
-
-        private static readonly string[] SexList = { "Самець", "Самка" };
+        private const double MaxWeightKg = 2000;
 
         private readonly Pet _pet;
 
-        public PetWindow(Pet pet, IEnumerable<Client> clients)
+        public PetWindow(Pet pet, IEnumerable<Client> clients, Client defaultOwner = null)
         {
             InitializeComponent();
             _pet = pet;
-            Title = pet.Id == 0 ? "Нова тварина" : "Редагування тварини";
+            bool isNew = pet.Id == 0;
+            Title = Loc.Get(isNew ? "Title_PetNew" : "Title_PetEdit");
 
-            SpeciesBox.ItemsSource = SpeciesList;
-            SexBox.ItemsSource = SexList;
-            ClientBox.ItemsSource = clients.OrderBy(c => c.FullName).ToList();
+            SpeciesComboBox.ItemsSource = Loc.EnumItems<Species>();
+            SexComboBox.ItemsSource = Loc.EnumItems<Sex>();
+            OwnerComboBox.ItemsSource = clients.OrderBy(c => c.FullName).ToList();
 
-            NameBox.Text = pet.Name;
-            SpeciesBox.Text = pet.Species;
-            BreedBox.Text = pet.Breed;
-            SexBox.SelectedItem = pet.Sex;
-            BirthBox.SelectedDate = pet.BirthDate;
-            WeightBox.Text = pet.Weight > 0 ? pet.Weight.ToString("0.###") : "";
-            ClientBox.SelectedItem = pet.Client;
-            NotesBox.Text = pet.Notes;
+            NameTextBox.Text = pet.Name;
+            if (!isNew) SpeciesComboBox.SelectedValue = pet.Species;
+            BreedTextBox.Text = pet.Breed;
+            SexComboBox.SelectedValue = pet.Sex;
+            BirthDatePicker.SelectedDate = pet.BirthDate;
+            WeightTextBox.Text = pet.Weight > 0 ? pet.Weight.ToString("0.###") : "";
+            OwnerComboBox.SelectedItem = pet.Client ?? defaultOwner;
+            NotesTextBox.Text = pet.Notes;
 
-            Loaded += (s, e) => NameBox.Focus();
+            Loaded += (s, e) => NameTextBox.Focus();
         }
 
-        private void Save_Click(object sender, RoutedEventArgs e)
+        private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            string name = NameBox.Text.Trim();
-            string species = SpeciesBox.Text.Trim();
-
-            if (name.Length == 0) { Error("Вкажіть кличку тварини.", NameBox); return; }
-            if (species.Length == 0) { Error("Вкажіть вид тварини.", SpeciesBox); return; }
-
-            if (BirthBox.SelectedDate > DateTime.Today)
+            string name = NameTextBox.Text.Trim();
+            if (name.Length == 0)
             {
-                Error("Дата народження не може бути в майбутньому.", BirthBox);
+                ValidationMessage.Show(this, "Error_PetNameRequired", NameTextBox);
+                return;
+            }
+
+            if (!(SpeciesComboBox.SelectedValue is Species species))
+            {
+                ValidationMessage.Show(this, "Error_SpeciesRequired", SpeciesComboBox);
+                return;
+            }
+
+            if (BirthDatePicker.SelectedDate > DateTime.Today)
+            {
+                ValidationMessage.Show(this, "Error_BirthDateInFuture", BirthDatePicker);
                 return;
             }
 
             double weight = 0;
-            if (WeightBox.Text.Trim().Length > 0 &&
-                (!Parse.TryDouble(WeightBox.Text, out weight) || weight < 0 || weight > 2000))
+            bool hasWeight = WeightTextBox.Text.Trim().Length > 0;
+            if (hasWeight && (!NumberParser.TryParseDouble(WeightTextBox.Text, out weight) ||
+                              weight < 0 || weight > MaxWeightKg))
             {
-                Error("Вага має бути числом від 0 до 2000 кг.", WeightBox);
+                ValidationMessage.Show(this, "Error_WeightInvalid", WeightTextBox);
                 return;
             }
 
-            if (!(ClientBox.SelectedItem is Client client))
+            if (!(OwnerComboBox.SelectedItem is Client owner))
             {
-                Error("Оберіть власника тварини.", ClientBox);
+                ValidationMessage.Show(this, "Error_OwnerRequired", OwnerComboBox);
                 return;
             }
 
             _pet.Name = name;
             _pet.Species = species;
-            _pet.Breed = BreedBox.Text.Trim();
-            _pet.Sex = SexBox.SelectedItem as string ?? "";
-            _pet.BirthDate = BirthBox.SelectedDate;
+            _pet.Breed = BreedTextBox.Text.Trim();
+            _pet.Sex = SexComboBox.SelectedValue is Sex sex ? sex : Sex.Unknown;
+            _pet.BirthDate = BirthDatePicker.SelectedDate;
             _pet.Weight = weight;
-            _pet.Client = client;
-            _pet.ClientId = client.Id;
-            _pet.Notes = NotesBox.Text.Trim();
+            _pet.Notes = NotesTextBox.Text.Trim();
+            _pet.SetOwner(owner);
             DialogResult = true;
-        }
-
-        private void Error(string text, UIElement focus)
-        {
-            MessageBox.Show(this, text, "Перевірка даних", MessageBoxButton.OK, MessageBoxImage.Warning);
-            focus.Focus();
         }
     }
 }

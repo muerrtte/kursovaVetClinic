@@ -6,8 +6,8 @@ using VetClinic.ViewModels;
 namespace VetClinic
 {
     /// <summary>
-    /// Головне вікно. Уся логіка знаходиться у MainViewModel,
-    /// тут лише створюється ViewModel і задається DataContext.
+    /// Main window. All the logic is in <see cref="MainViewModel"/>;
+    /// here the ViewModel is only created and set as the DataContext.
     /// </summary>
     public partial class MainWindow : Window
     {
@@ -20,6 +20,6 @@ namespace VetClinic
             DataContext = _viewModel;
         }
 
-        private void Window_Closing(object sender, CancelEventArgs e) => _viewModel.SaveAll();
+        private void MainWindow_Closing(object sender, CancelEventArgs e) => _viewModel.SaveAll();
     }
 }

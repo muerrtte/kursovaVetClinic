@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Title" xml:space="preserve"><value>Vet Clinic — Patient Records</value></data>
+  <data name="Tab_Clients" xml:space="preserve"><value>Owners</value></data>
+  <data name="Tab_Pets" xml:space="preserve"><value>Pets</value></data>
+  <data name="Tab_Visits" xml:space="preserve"><value>Visits</value></data>
+  <data name="Tab_Stats" xml:space="preserve"><value>Statistics</value></data>
+  <data name="Label_Search" xml:space="preserve"><value>Search:</value></data>
+  <data name="Label_Language" xml:space="preserve"><value>Language:</value></data>
+  <data name="Hint_SearchClients" xml:space="preserve"><value>Name, phone, address or e-mail</value></data>
+  <data name="Hint_SearchPets" xml:space="preserve"><value>Name, species, breed or owner</value></data>
+  <data name="Hint_SearchVisits" xml:space="preserve"><value>Pet, owner, doctor, complaint or diagnosis</value></data>
+  <data name="Hint_MarkPaid" xml:space="preserve"><value>Mark the selected visit as paid</value></data>
+  <data name="Hint_Time" xml:space="preserve"><value>Time in HH:MM format, for example 14:30</value></data>
+  <data name="Button_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Button_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Button_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Button_BookVisit" xml:space="preserve"><value>Book a visit</value></data>
+  <data name="Button_History" xml:space="preserve"><value>Visit history</value></data>
+  <data name="Button_MarkPaid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Button_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Filter_Today" xml:space="preserve"><value>Today only</value></data>
+  <data name="Filter_Unpaid" xml:space="preserve"><value>Unpaid only</value></data>
+  <data name="Column_Id" xml:space="preserve"><value>No.</value></data>
+  <data name="Column_FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Column_Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Column_Address" xml:space="preserve"><value>Address</value></data>
+  <data name="Column_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Column_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Column_Species" xml:space="preserve"><value>Species</value></data>
+  <data name="Column_Breed" xml:space="preserve"><value>Breed</value></data>
+  <data name="Column_Sex" xml:space="preserve"><value>Sex</value></data>
+  <data name="Column_Age" xml:space="preserve"><value>Age</value></data>
+  <data name="Column_Weight" xml:space="preserve"><value>Weight, kg</value></data>
+  <data name="Column_Owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="Column_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Column_Date" xml:space="preserve"><value>Date and time</value></data>
+  <data name="Column_Pet" xml:space="preserve"><value>Pet</value></data>
+  <data name="Column_Doctor" xml:space="preserve"><value>Doctor</value></data>
+  <data name="Column_Complaint" xml:space="preserve"><value>Complaint</value></data>
+  <data name="Column_Diagnosis" xml:space="preserve"><value>Diagnosis</value></data>
+  <data name="Column_Cost" xml:space="preserve"><value>Cost, UAH</value></data>
+  <data name="Column_Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Field_FullName" xml:space="preserve"><value>Full name *</value></data>
+  <data name="Field_Phone" xml:space="preserve"><value>Phone *</value></data>
+  <data name="Field_Address" xml:space="preserve"><value>Address</value></data>
+  <data name="Field_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Field_PetName" xml:space="preserve"><value>Name *</value></data>
+  <data name="Field_Species" xml:space="preserve"><value>Species *</value></data>
+  <data name="Field_Breed" xml:space="preserve"><value>Breed</value></data>
+  <data name="Field_Sex" xml:space="preserve"><value>Sex</value></data>
+  <data name="Field_BirthDate" xml:space="preserve"><value>Date of birth</value></data>
+  <data name="Field_Weight" xml:space="preserve"><value>Weight, kg</value></data>
+  <data name="Field_Owner" xml:space="preserve"><value>Owner *</value></data>
+  <data name="Field_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Field_Pet" xml:space="preserve"><value>Pet *</value></data>
+  <data name="Field_DateTime" xml:space="preserve"><value>Date and time *</value></data>
+  <data name="Field_Doctor" xml:space="preserve"><value>Doctor *</value></data>
+  <data name="Field_Complaint" xml:space="preserve"><value>Complaint</value></data>
+  <data name="Field_Diagnosis" xml:space="preserve"><value>Diagnosis</value></data>
+  <data name="Field_Treatment" xml:space="preserve"><value>Treatment</value></data>
+  <data name="Field_Cost" xml:space="preserve"><value>Cost, UAH</value></data>
+  <data name="Field_Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Title_ClientNew" xml:space="preserve"><value>New owner</value></data>
+  <data name="Title_ClientEdit" xml:space="preserve"><value>Edit owner</value></data>
+  <data name="Title_PetNew" xml:space="preserve"><value>New pet</value></data>
+  <data name="Title_PetEdit" xml:space="preserve"><value>Edit pet</value></data>
+  <data name="Title_VisitNew" xml:space="preserve"><value>New visit</value></data>
+  <data name="Title_VisitEdit" xml:space="preserve"><value>Edit visit</value></data>
+  <data name="Title_Validation" xml:space="preserve"><value>Data validation</value></data>
+  <data name="Title_Info" xml:space="preserve"><value>Information</value></data>
+  <data name="Title_Warning" xml:space="preserve"><value>Warning</value></data>
+  <data name="Title_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Title_Confirm" xml:space="preserve"><value>Confirmation</value></data>
+  <data name="Error_FullNameRequired" xml:space="preserve"><value>Enter the owner's full name.</value></data>
+  <data name="Error_PhoneInvalid" xml:space="preserve"><value>Enter a valid phone number (digits and + - ( ) or spaces).</value></data>
+  <data name="Error_EmailInvalid" xml:space="preserve"><value>The e-mail has an invalid format.</value></data>
+  <data name="Error_PetNameRequired" xml:space="preserve"><value>Enter the pet's name.</value></data>
+  <data name="Error_SpeciesRequired" xml:space="preserve"><value>Select the species.</value></data>
+  <data name="Error_BirthDateInFuture" xml:space="preserve"><value>The date of birth cannot be in the future.</value></data>
+  <data name="Error_WeightInvalid" xml:space="preserve"><value>The weight must be a number from 0 to 2000 kg.</value></data>
+  <data name="Error_OwnerRequired" xml:space="preserve"><value>Select the pet's owner.</value></data>
+  <data name="Error_PetRequired" xml:space="preserve"><value>Select a pet.</value></data>
+  <data name="Error_DateRequired" xml:space="preserve"><value>Enter the visit date.</value></data>
+  <data name="Error_TimeInvalid" xml:space="preserve"><value>Enter the time in HH:MM format, for example 09:30.</value></data>
+  <data name="Error_DoctorRequired" xml:space="preserve"><value>Enter the doctor.</value></data>
+  <data name="Error_CostInvalid" xml:space="preserve"><value>The cost must be a non-negative number.</value></data>
+  <data name="Message_LoadFailed" xml:space="preserve"><value>Could not read the data file:\n{0}</value></data>
+  <data name="Message_BackupSaved" xml:space="preserve"><value>\n\nA copy of the file was saved as:\n{0}</value></data>
+  <data name="Message_StartEmpty" xml:space="preserve"><value>\n\nThe program will start with an empty database.</value></data>
+  <data name="Message_SaveFailed" xml:space="preserve"><value>Could not save the data:\n{0}</value></data>
+  <data name="Message_AddClientFirst" xml:space="preserve"><value>Add at least one owner first.</value></data>
+  <data name="Message_AddPetFirst" xml:space="preserve"><value>Add at least one pet first.</value></data>
+  <data name="Confirm_DeleteClient" xml:space="preserve"><value>Delete the owner "{0}"?</value></data>
+  <data name="Confirm_DeleteClientPets" xml:space="preserve"><value>\n\nThese pets will be deleted too: {0} ({1}), with all their visits.</value></data>
+  <data name="Confirm_DeletePet" xml:space="preserve"><value>Delete the pet "{0}"?</value></data>
+  <data name="Confirm_DeletePetVisits" xml:space="preserve"><value>\n\nThe visit history ({0}) will be deleted too.</value></data>
+  <data name="Confirm_DeleteVisit" xml:space="preserve"><value>Delete the visit on {0:dd.MM.yyyy HH:mm} ({1})?</value></data>
+  <data name="Status_Summary" xml:space="preserve"><value>Owners: {0}   |   Pets: {1}   |   Visits: {2}   |   Today: {3}   |   Data file: {4}</value></data>
+  <data name="Stats_General" xml:space="preserve"><value>GENERAL</value></data>
+  <data name="Stats_Owners" xml:space="preserve"><value>Owners:</value></data>
+  <data name="Stats_Pets" xml:space="preserve"><value>Pets:</value></data>
+  <data name="Stats_VisitsTotal" xml:space="preserve"><value>Visits in total:</value></data>
+  <data name="Stats_VisitsMonth" xml:space="preserve"><value>Visits this month:</value></data>
+  <data name="Stats_VisitsToday" xml:space="preserve"><value>Visits today:</value></data>
+  <data name="Stats_Finance" xml:space="preserve"><value>FINANCE, UAH</value></data>
+  <data name="Stats_PaidTotal" xml:space="preserve"><value>Paid in total:</value></data>
+  <data name="Stats_PaidMonth" xml:space="preserve"><value>Paid this month:</value></data>
+  <data name="Stats_Unpaid" xml:space="preserve"><value>Awaiting payment:</value></data>
+  <data name="Stats_BySpecies" xml:space="preserve"><value>PETS BY SPECIES</value></data>
+  <data name="Stats_ByDoctor" xml:space="preserve"><value>VISITS BY DOCTOR</value></data>
+  <data name="Stats_Amount" xml:space="preserve"><value>amount</value></data>
+  <data name="Stats_TopDiagnoses" xml:space="preserve"><value>MOST FREQUENT DIAGNOSES</value></data>
+  <data name="Stats_NoData" xml:space="preserve"><value>no data</value></data>
+  <data name="Stats_NotSpecified" xml:space="preserve"><value>(not specified)</value></data>
+  <data name="Age_Unknown" xml:space="preserve"><value>—</value></data>
+  <data name="Age_Months" xml:space="preserve"><value>{0} mo.</value></data>
+  <data name="Age_Years" xml:space="preserve"><value>{0} y.</value></data>
+  <data name="Age_YearsMonths" xml:space="preserve"><value>{0} y. {1} mo.</value></data>
+  <data name="Species_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Species_Dog" xml:space="preserve"><value>Dog</value></data>
+  <data name="Species_Cat" xml:space="preserve"><value>Cat</value></data>
+  <data name="Species_Bird" xml:space="preserve"><value>Bird</value></data>
+  <data name="Species_Rodent" xml:space="preserve"><value>Rodent</value></data>
+  <data name="Species_Rabbit" xml:space="preserve"><value>Rabbit</value></data>
+  <data name="Species_Reptile" xml:space="preserve"><value>Reptile</value></data>
+  <data name="Species_Fish" xml:space="preserve"><value>Fish</value></data>
+  <data name="Sex_Unknown" xml:space="preserve"><value>Not specified</value></data>
+  <data name="Sex_Male" xml:space="preserve"><value>Male</value></data>
+  <data name="Sex_Female" xml:space="preserve"><value>Female</value></data>
+</root>

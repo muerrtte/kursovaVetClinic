@@ -1,59 +1,65 @@
 using System.Linq;
 using System.Windows;
+using VetClinic.Localization;
 using VetClinic.Models;
 
 namespace VetClinic.Views
 {
+    /// <summary>Dialog for adding and editing a pet owner.</summary>
     public partial class ClientWindow : Window
     {
+        private const int MinPhoneDigits = 7;
+        private const string AllowedPhoneSymbols = "+-() ";
+
         private readonly Client _client;
 
         public ClientWindow(Client client)
         {
             InitializeComponent();
             _client = client;
-            Title = client.Id == 0 ? "Новий власник" : "Редагування власника";
+            Title = Loc.Get(client.Id == 0 ? "Title_ClientNew" : "Title_ClientEdit");
 
-            NameBox.Text = client.FullName;
-            PhoneBox.Text = client.Phone;
-            AddressBox.Text = client.Address;
-            EmailBox.Text = client.Email;
+            FullNameTextBox.Text = client.FullName;
+            PhoneTextBox.Text = client.Phone;
+            AddressTextBox.Text = client.Address;
+            EmailTextBox.Text = client.Email;
 
-            Loaded += (s, e) => NameBox.Focus();
+            Loaded += (s, e) => FullNameTextBox.Focus();
         }
 
-        private void Save_Click(object sender, RoutedEventArgs e)
+        private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            string name = NameBox.Text.Trim();
-            string phone = PhoneBox.Text.Trim();
-            string email = EmailBox.Text.Trim();
+            string fullName = FullNameTextBox.Text.Trim();
+            string phone = PhoneTextBox.Text.Trim();
+            string email = EmailTextBox.Text.Trim();
 
-            if (name.Length == 0) { Error("Вкажіть ПІБ власника.", NameBox); return; }
-
-            int digits = phone.Count(char.IsDigit);
-            if (digits < 7 || phone.Any(ch => !(char.IsDigit(ch) || "+-() ".Contains(ch))))
+            if (fullName.Length == 0)
             {
-                Error("Вкажіть коректний номер телефону (цифри, а також + - ( ) і пробіли).", PhoneBox);
+                ValidationMessage.Show(this, "Error_FullNameRequired", FullNameTextBox);
                 return;
             }
 
-            if (email.Length > 0 && (!email.Contains('@') || email.StartsWith("@") || email.EndsWith("@")))
+            bool phoneValid = phone.Count(char.IsDigit) >= MinPhoneDigits &&
+                              phone.All(ch => char.IsDigit(ch) || AllowedPhoneSymbols.Contains(ch));
+            if (!phoneValid)
             {
-                Error("E-mail має неправильний формат.", EmailBox);
+                ValidationMessage.Show(this, "Error_PhoneInvalid", PhoneTextBox);
                 return;
             }
 
-            _client.FullName = name;
+            bool emailValid = email.Length == 0 ||
+                              (email.Contains('@') && !email.StartsWith("@") && !email.EndsWith("@"));
+            if (!emailValid)
+            {
+                ValidationMessage.Show(this, "Error_EmailInvalid", EmailTextBox);
+                return;
+            }
+
+            _client.FullName = fullName;
             _client.Phone = phone;
-            _client.Address = AddressBox.Text.Trim();
+            _client.Address = AddressTextBox.Text.Trim();
             _client.Email = email;
             DialogResult = true;
-        }
-
-        private void Error(string text, UIElement focus)
-        {
-            MessageBox.Show(this, text, "Перевірка даних", MessageBoxButton.OK, MessageBoxImage.Warning);
-            focus.Focus();
         }
     }
 }

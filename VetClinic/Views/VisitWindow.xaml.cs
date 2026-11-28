@@ -4,80 +4,91 @@ using System.Globalization;
 using System.Linq;
 using System.Windows;
 using VetClinic.Data;
+using VetClinic.Localization;
 using VetClinic.Models;
 
 namespace VetClinic.Views
 {
+    /// <summary>Dialog for booking and editing a visit.</summary>
     public partial class VisitWindow : Window
     {
+        private static readonly string[] TimeFormats = { @"h\:mm", @"hh\:mm" };
+
         private readonly Visit _visit;
 
-        public VisitWindow(Visit visit, IEnumerable<Pet> pets, IEnumerable<string> doctors)
+        public VisitWindow(Visit visit, IEnumerable<Pet> pets, IEnumerable<string> doctors, Pet defaultPet = null)
         {
             InitializeComponent();
             _visit = visit;
-            Title = visit.Id == 0 ? "Новий прийом" : "Редагування прийому";
+            Title = Loc.Get(visit.Id == 0 ? "Title_VisitNew" : "Title_VisitEdit");
 
-            PetBox.ItemsSource = pets.OrderBy(p => p.Name).ToList();
-            DoctorBox.ItemsSource = doctors.ToList();
+            PetComboBox.ItemsSource = pets.OrderBy(p => p.Name).ToList();
+            DoctorComboBox.ItemsSource = doctors.ToList();
 
-            PetBox.SelectedItem = visit.Pet;
-            DateBox.SelectedDate = visit.Date.Date;
-            TimeBox.Text = visit.Date.ToString("HH:mm");
-            DoctorBox.Text = visit.Doctor;
-            ComplaintBox.Text = visit.Complaint;
-            DiagnosisBox.Text = visit.Diagnosis;
-            TreatmentBox.Text = visit.Treatment;
-            CostBox.Text = visit.Cost > 0 ? visit.Cost.ToString("0.##") : "";
-            PaidBox.IsChecked = visit.IsPaid;
+            PetComboBox.SelectedItem = visit.Pet ?? defaultPet;
+            VisitDatePicker.SelectedDate = visit.Date.Date;
+            TimeTextBox.Text = visit.Date.ToString("HH:mm");
+            DoctorComboBox.Text = visit.Doctor;
+            ComplaintTextBox.Text = visit.Complaint;
+            DiagnosisTextBox.Text = visit.Diagnosis;
+            TreatmentTextBox.Text = visit.Treatment;
+            CostTextBox.Text = visit.Cost > 0 ? visit.Cost.ToString("0.##") : "";
+            PaidCheckBox.IsChecked = visit.IsPaid;
 
             Loaded += (s, e) =>
             {
-                if (PetBox.SelectedItem == null) PetBox.Focus();
-                else DoctorBox.Focus();
+                if (PetComboBox.SelectedItem == null) PetComboBox.Focus();
+                else DoctorComboBox.Focus();
             };
         }
 
-        private void Save_Click(object sender, RoutedEventArgs e)
+        private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!(PetBox.SelectedItem is Pet pet)) { Error("Оберіть тварину.", PetBox); return; }
-
-            if (DateBox.SelectedDate == null) { Error("Вкажіть дату прийому.", DateBox); return; }
-
-            if (!TimeSpan.TryParseExact(TimeBox.Text.Trim(), new[] { @"h\:mm", @"hh\:mm" },
-                    CultureInfo.InvariantCulture, out TimeSpan time) || time.TotalHours >= 24)
+            if (!(PetComboBox.SelectedItem is Pet pet))
             {
-                Error("Вкажіть час у форматі ГГ:ХХ, наприклад 09:30.", TimeBox);
+                ValidationMessage.Show(this, "Error_PetRequired", PetComboBox);
                 return;
             }
 
-            string doctor = DoctorBox.Text.Trim();
-            if (doctor.Length == 0) { Error("Вкажіть лікаря.", DoctorBox); return; }
+            if (VisitDatePicker.SelectedDate == null)
+            {
+                ValidationMessage.Show(this, "Error_DateRequired", VisitDatePicker);
+                return;
+            }
+
+            bool timeValid = TimeSpan.TryParseExact(TimeTextBox.Text.Trim(), TimeFormats,
+                                                    CultureInfo.InvariantCulture, out TimeSpan time) &&
+                             time.TotalHours < 24;
+            if (!timeValid)
+            {
+                ValidationMessage.Show(this, "Error_TimeInvalid", TimeTextBox);
+                return;
+            }
+
+            string doctor = DoctorComboBox.Text.Trim();
+            if (doctor.Length == 0)
+            {
+                ValidationMessage.Show(this, "Error_DoctorRequired", DoctorComboBox);
+                return;
+            }
 
             decimal cost = 0;
-            if (CostBox.Text.Trim().Length > 0 &&
-                (!Parse.TryDecimal(CostBox.Text, out cost) || cost < 0))
+            bool hasCost = CostTextBox.Text.Trim().Length > 0;
+            if (hasCost && (!NumberParser.TryParseDecimal(CostTextBox.Text, out cost) || cost < 0))
             {
-                Error("Вартість має бути невід'ємним числом.", CostBox);
+                ValidationMessage.Show(this, "Error_CostInvalid", CostTextBox);
                 return;
             }
 
-            _visit.Pet = pet;
-            _visit.PetId = pet.Id;
-            _visit.Date = DateBox.SelectedDate.Value.Date + time;
+            _visit.Date = VisitDatePicker.SelectedDate.Value.Date + time;
             _visit.Doctor = doctor;
-            _visit.Complaint = ComplaintBox.Text.Trim();
-            _visit.Diagnosis = DiagnosisBox.Text.Trim();
-            _visit.Treatment = TreatmentBox.Text.Trim();
+            _visit.Complaint = ComplaintTextBox.Text.Trim();
+            _visit.Diagnosis = DiagnosisTextBox.Text.Trim();
+            _visit.Treatment = TreatmentTextBox.Text.Trim();
             _visit.Cost = cost;
-            _visit.IsPaid = PaidBox.IsChecked == true;
+            _visit.IsPaid = PaidCheckBox.IsChecked == true;
+            _visit.SetPet(pet);
             DialogResult = true;
-        }
-
-        private void Error(string text, UIElement focus)
-        {
-            MessageBox.Show(this, text, "Перевірка даних", MessageBoxButton.OK, MessageBoxImage.Warning);
-            focus.Focus();
         }
     }
 }

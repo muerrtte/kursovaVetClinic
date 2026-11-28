@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Title" xml:space="preserve"><value>Ветеринарна клініка — облік пацієнтів</value></data>
+  <data name="Tab_Clients" xml:space="preserve"><value>Власники</value></data>
+  <data name="Tab_Pets" xml:space="preserve"><value>Тварини</value></data>
+  <data name="Tab_Visits" xml:space="preserve"><value>Прийоми</value></data>
+  <data name="Tab_Stats" xml:space="preserve"><value>Статистика</value></data>
+  <data name="Label_Search" xml:space="preserve"><value>Пошук:</value></data>
+  <data name="Label_Language" xml:space="preserve"><value>Мова:</value></data>
+  <data name="Hint_SearchClients" xml:space="preserve"><value>ПІБ, телефон, адреса або e-mail</value></data>
+  <data name="Hint_SearchPets" xml:space="preserve"><value>Кличка, вид, порода або власник</value></data>
+  <data name="Hint_SearchVisits" xml:space="preserve"><value>Тварина, власник, лікар, скарга або діагноз</value></data>
+  <data name="Hint_MarkPaid" xml:space="preserve"><value>Позначити вибраний прийом як оплачений</value></data>
+  <data name="Hint_Time" xml:space="preserve"><value>Час у форматі ГГ:ХХ, наприклад 14:30</value></data>
+  <data name="Button_Add" xml:space="preserve"><value>Додати</value></data>
+  <data name="Button_Edit" xml:space="preserve"><value>Редагувати</value></data>
+  <data name="Button_Delete" xml:space="preserve"><value>Видалити</value></data>
+  <data name="Button_BookVisit" xml:space="preserve"><value>Записати на прийом</value></data>
+  <data name="Button_History" xml:space="preserve"><value>Історія прийомів</value></data>
+  <data name="Button_MarkPaid" xml:space="preserve"><value>Оплачено</value></data>
+  <data name="Button_Save" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Filter_Today" xml:space="preserve"><value>Лише сьогодні</value></data>
+  <data name="Filter_Unpaid" xml:space="preserve"><value>Лише неоплачені</value></data>
+  <data name="Column_Id" xml:space="preserve"><value>№</value></data>
+  <data name="Column_FullName" xml:space="preserve"><value>ПІБ</value></data>
+  <data name="Column_Phone" xml:space="preserve"><value>Телефон</value></data>
+  <data name="Column_Address" xml:space="preserve"><value>Адреса</value></data>
+  <data name="Column_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Column_Name" xml:space="preserve"><value>Кличка</value></data>
+  <data name="Column_Species" xml:space="preserve"><value>Вид</value></data>
+  <data name="Column_Breed" xml:space="preserve"><value>Порода</value></data>
+  <data name="Column_Sex" xml:space="preserve"><value>Стать</value></data>
+  <data name="Column_Age" xml:space="preserve"><value>Вік</value></data>
+  <data name="Column_Weight" xml:space="preserve"><value>Вага, кг</value></data>
+  <data name="Column_Owner" xml:space="preserve"><value>Власник</value></data>
+  <data name="Column_Notes" xml:space="preserve"><value>Примітки</value></data>
+  <data name="Column_Date" xml:space="preserve"><value>Дата і час</value></data>
+  <data name="Column_Pet" xml:space="preserve"><value>Тварина</value></data>
+  <data name="Column_Doctor" xml:space="preserve"><value>Лікар</value></data>
+  <data name="Column_Complaint" xml:space="preserve"><value>Скарга</value></data>
+  <data name="Column_Diagnosis" xml:space="preserve"><value>Діагноз</value></data>
+  <data name="Column_Cost" xml:space="preserve"><value>Вартість, грн</value></data>
+  <data name="Column_Paid" xml:space="preserve"><value>Оплачено</value></data>
+  <data name="Field_FullName" xml:space="preserve"><value>ПІБ *</value></data>
+  <data name="Field_Phone" xml:space="preserve"><value>Телефон *</value></data>
+  <data name="Field_Address" xml:space="preserve"><value>Адреса</value></data>
+  <data name="Field_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Field_PetName" xml:space="preserve"><value>Кличка *</value></data>
+  <data name="Field_Species" xml:space="preserve"><value>Вид *</value></data>
+  <data name="Field_Breed" xml:space="preserve"><value>Порода</value></data>
+  <data name="Field_Sex" xml:space="preserve"><value>Стать</value></data>
+  <data name="Field_BirthDate" xml:space="preserve"><value>Дата народження</value></data>
+  <data name="Field_Weight" xml:space="preserve"><value>Вага, кг</value></data>
+  <data name="Field_Owner" xml:space="preserve"><value>Власник *</value></data>
+  <data name="Field_Notes" xml:space="preserve"><value>Примітки</value></data>
+  <data name="Field_Pet" xml:space="preserve"><value>Тварина *</value></data>
+  <data name="Field_DateTime" xml:space="preserve"><value>Дата і час *</value></data>
+  <data name="Field_Doctor" xml:space="preserve"><value>Лікар *</value></data>
+  <data name="Field_Complaint" xml:space="preserve"><value>Скарга</value></data>
+  <data name="Field_Diagnosis" xml:space="preserve"><value>Діагноз</value></data>
+  <data name="Field_Treatment" xml:space="preserve"><value>Лікування</value></data>
+  <data name="Field_Cost" xml:space="preserve"><value>Вартість, грн</value></data>
+  <data name="Field_Paid" xml:space="preserve"><value>Оплачено</value></data>
+  <data name="Title_ClientNew" xml:space="preserve"><value>Новий власник</value></data>
+  <data name="Title_ClientEdit" xml:space="preserve"><value>Редагування власника</value></data>
+  <data name="Title_PetNew" xml:space="preserve"><value>Нова тварина</value></data>
+  <data name="Title_PetEdit" xml:space="preserve"><value>Редагування тварини</value></data>
+  <data name="Title_VisitNew" xml:space="preserve"><value>Новий прийом</value></data>
+  <data name="Title_VisitEdit" xml:space="preserve"><value>Редагування прийому</value></data>
+  <data name="Title_Validation" xml:space="preserve"><value>Перевірка даних</value></data>
+  <data name="Title_Info" xml:space="preserve"><value>Підказка</value></data>
+  <data name="Title_Warning" xml:space="preserve"><value>Увага</value></data>
+  <data name="Title_Error" xml:space="preserve"><value>Помилка</value></data>
+  <data name="Title_Confirm" xml:space="preserve"><value>Підтвердження</value></data>
+  <data name="Error_FullNameRequired" xml:space="preserve"><value>Вкажіть ПІБ власника.</value></data>
+  <data name="Error_PhoneInvalid" xml:space="preserve"><value>Вкажіть коректний номер телефону (цифри, а також + - ( ) і пробіли).</value></data>
+  <data name="Error_EmailInvalid" xml:space="preserve"><value>E-mail має неправильний формат.</value></data>
+  <data name="Error_PetNameRequired" xml:space="preserve"><value>Вкажіть кличку тварини.</value></data>
+  <data name="Error_SpeciesRequired" xml:space="preserve"><value>Оберіть вид тварини.</value></data>
+  <data name="Error_BirthDateInFuture" xml:space="preserve"><value>Дата народження не може бути в майбутньому.</value></data>
+  <data name="Error_WeightInvalid" xml:space="preserve"><value>Вага має бути числом від 0 до 2000 кг.</value></data>
+  <data name="Error_OwnerRequired" xml:space="preserve"><value>Оберіть власника тварини.</value></data>
+  <data name="Error_PetRequired" xml:space="preserve"><value>Оберіть тварину.</value></data>
+  <data name="Error_DateRequired" xml:space="preserve"><value>Вкажіть дату прийому.</value></data>
+  <data name="Error_TimeInvalid" xml:space="preserve"><value>Вкажіть час у форматі ГГ:ХХ, наприклад 09:30.</value></data>
+  <data name="Error_DoctorRequired" xml:space="preserve"><value>Вкажіть лікаря.</value></data>
+  <data name="Error_CostInvalid" xml:space="preserve"><value>Вартість має бути невід'ємним числом.</value></data>
+  <data name="Message_LoadFailed" xml:space="preserve"><value>Не вдалося прочитати файл даних:\n{0}</value></data>
+  <data name="Message_BackupSaved" xml:space="preserve"><value>\n\nКопію файлу збережено як:\n{0}</value></data>
+  <data name="Message_StartEmpty" xml:space="preserve"><value>\n\nПрограма запуститься з порожньою базою.</value></data>
+  <data name="Message_SaveFailed" xml:space="preserve"><value>Не вдалося зберегти дані:\n{0}</value></data>
+  <data name="Message_AddClientFirst" xml:space="preserve"><value>Спочатку додайте хоча б одного власника.</value></data>
+  <data name="Message_AddPetFirst" xml:space="preserve"><value>Спочатку додайте хоча б одну тварину.</value></data>
+  <data name="Confirm_DeleteClient" xml:space="preserve"><value>Видалити власника «{0}»?</value></data>
+  <data name="Confirm_DeleteClientPets" xml:space="preserve"><value>\n\nРазом з ним буде видалено тварин: {0} ({1}) та всі їхні прийоми.</value></data>
+  <data name="Confirm_DeletePet" xml:space="preserve"><value>Видалити тварину «{0}»?</value></data>
+  <data name="Confirm_DeletePetVisits" xml:space="preserve"><value>\n\nТакож буде видалено історію прийомів ({0}).</value></data>
+  <data name="Confirm_DeleteVisit" xml:space="preserve"><value>Видалити прийом від {0:dd.MM.yyyy HH:mm} ({1})?</value></data>
+  <data name="Status_Summary" xml:space="preserve"><value>Власників: {0}   |   Тварин: {1}   |   Прийомів: {2}   |   Сьогодні: {3}   |   Файл даних: {4}</value></data>
+  <data name="Stats_General" xml:space="preserve"><value>ЗАГАЛЬНІ ПОКАЗНИКИ</value></data>
+  <data name="Stats_Owners" xml:space="preserve"><value>Власників:</value></data>
+  <data name="Stats_Pets" xml:space="preserve"><value>Тварин:</value></data>
+  <data name="Stats_VisitsTotal" xml:space="preserve"><value>Прийомів усього:</value></data>
+  <data name="Stats_VisitsMonth" xml:space="preserve"><value>Прийомів цього місяця:</value></data>
+  <data name="Stats_VisitsToday" xml:space="preserve"><value>Прийомів сьогодні:</value></data>
+  <data name="Stats_Finance" xml:space="preserve"><value>ФІНАНСИ, грн</value></data>
+  <data name="Stats_PaidTotal" xml:space="preserve"><value>Оплачено всього:</value></data>
+  <data name="Stats_PaidMonth" xml:space="preserve"><value>Оплачено цього місяця:</value></data>
+  <data name="Stats_Unpaid" xml:space="preserve"><value>Очікує оплати:</value></data>
+  <data name="Stats_BySpecies" xml:space="preserve"><value>ТВАРИНИ ЗА ВИДАМИ</value></data>
+  <data name="Stats_ByDoctor" xml:space="preserve"><value>ПРИЙОМИ ЗА ЛІКАРЯМИ</value></data>
+  <data name="Stats_Amount" xml:space="preserve"><value>на суму</value></data>
+  <data name="Stats_TopDiagnoses" xml:space="preserve"><value>НАЙЧАСТІШІ ДІАГНОЗИ</value></data>
+  <data name="Stats_NoData" xml:space="preserve"><value>немає даних</value></data>
+  <data name="Stats_NotSpecified" xml:space="preserve"><value>(не вказано)</value></data>
+  <data name="Age_Unknown" xml:space="preserve"><value>—</value></data>
+  <data name="Age_Months" xml:space="preserve"><value>{0} міс.</value></data>
+  <data name="Age_Years" xml:space="preserve"><value>{0} р.</value></data>
+  <data name="Age_YearsMonths" xml:space="preserve"><value>{0} р. {1} міс.</value></data>
+  <data name="Species_Other" xml:space="preserve"><value>Інше</value></data>
+  <data name="Species_Dog" xml:space="preserve"><value>Собака</value></data>
+  <data name="Species_Cat" xml:space="preserve"><value>Кіт</value></data>
+  <data name="Species_Bird" xml:space="preserve"><value>Птах</value></data>
+  <data name="Species_Rodent" xml:space="preserve"><value>Гризун</value></data>
+  <data name="Species_Rabbit" xml:space="preserve"><value>Кролик</value></data>
+  <data name="Species_Reptile" xml:space="preserve"><value>Рептилія</value></data>
+  <data name="Species_Fish" xml:space="preserve"><value>Риба</value></data>
+  <data name="Sex_Unknown" xml:space="preserve"><value>Не вказано</value></data>
+  <data name="Sex_Male" xml:space="preserve"><value>Самець</value></data>
+  <data name="Sex_Female" xml:space="preserve"><value>Самка</value></data>
+</root>

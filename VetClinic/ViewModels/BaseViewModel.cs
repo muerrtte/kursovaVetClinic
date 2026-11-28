@@ -5,8 +5,8 @@ using System.Runtime.CompilerServices;
 namespace VetClinic.ViewModels
 {
     /// <summary>
-    /// Базовий клас для ViewModel: реалізує INotifyPropertyChanged,
-    /// щоб інтерфейс автоматично оновлювався при зміні властивостей.
+    /// Base class for ViewModels: implements INotifyPropertyChanged,
+    /// so the interface is updated automatically when a property changes.
     /// </summary>
     public abstract class BaseViewModel : INotifyPropertyChanged
     {
@@ -15,7 +15,7 @@ namespace VetClinic.ViewModels
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
-        /// <summary>Записує нове значення у поле і сповіщає інтерфейс, якщо значення змінилося.</summary>
+        /// <summary>Stores a new value in the field and notifies the interface if the value has changed.</summary>
         protected bool SetField<T>(ref T field, T value, [CallerMemberName] string propertyName = null)
         {
             if (EqualityComparer<T>.Default.Equals(field, value)) return false;

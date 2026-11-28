@@ -4,8 +4,8 @@ using System.Windows.Input;
 namespace VetClinic.ViewModels
 {
     /// <summary>
-    /// Команда для прив'язки кнопок до методів ViewModel.
-    /// CanExecute визначає, чи доступна кнопка (наприклад, лише коли вибрано рядок).
+    /// Command that binds a button to a ViewModel method.
+    /// CanExecute decides whether the button is enabled (for example, only when a row is selected).
     /// </summary>
     public class RelayCommand : ICommand
     {

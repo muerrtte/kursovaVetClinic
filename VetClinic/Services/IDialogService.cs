@@ -4,18 +4,18 @@ using VetClinic.Models;
 namespace VetClinic.Services
 {
     /// <summary>
-    /// Інтерфейс для показу вікон і повідомлень.
-    /// Завдяки йому ViewModel не залежить від конкретних вікон WPF.
+    /// Shows dialog windows and messages.
+    /// Thanks to this interface the ViewModel does not depend on concrete WPF windows.
     /// </summary>
     public interface IDialogService
     {
         bool EditClient(Client client);
-        bool EditPet(Pet pet, IEnumerable<Client> clients);
-        bool EditVisit(Visit visit, IEnumerable<Pet> pets, IEnumerable<string> doctors);
+        bool EditPet(Pet pet, IEnumerable<Client> clients, Client defaultOwner);
+        bool EditVisit(Visit visit, IEnumerable<Pet> pets, IEnumerable<string> doctors, Pet defaultPet);
 
-        void Info(string message);
-        void Warning(string message);
-        void Error(string message);
+        void ShowInfo(string message);
+        void ShowWarning(string message);
+        void ShowError(string message);
         bool Confirm(string message);
     }
 }

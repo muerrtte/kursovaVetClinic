@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace VetClinic.Models
 {
-    /// <summary>Прийом (візит) тварини до лікаря.</summary>
+    /// <summary>A visit of a pet to the doctor.</summary>
     public class Visit
     {
         public int Id { get; set; }
@@ -16,8 +16,19 @@ namespace VetClinic.Models
         public decimal Cost { get; set; }
         public bool IsPaid { get; set; }
 
-        /// <summary>Посилання на тварину (відновлюється за PetId).</summary>
+        /// <summary>The visiting pet. Not stored in the file: it is restored from <see cref="PetId"/>.</summary>
         [JsonIgnore]
-        public Pet Pet { get; set; }
+        public Pet Pet { get; private set; }
+
+        /// <summary>Sets the pet and keeps both sides of the relationship in sync.</summary>
+        public void SetPet(Pet pet)
+        {
+            if (Pet == pet) return;
+            Pet?.Visits.Remove(this);
+            Pet = pet;
+            if (pet == null) return;
+            PetId = pet.Id;
+            pet.Visits.Add(this);
+        }
     }
 }

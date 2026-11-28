@@ -2,55 +2,65 @@ using System;
 using System.IO;
 using System.Text.Encodings.Web;
 using System.Text.Json;
-using System.Text.Unicode;
+using VetClinic.Models;
 
 namespace VetClinic.Data
 {
-    /// <summary>Завантаження та збереження даних у JSON-файл.</summary>
+    /// <summary>Loads and saves the clinic data in a JSON file.</summary>
     public static class DataStore
     {
-        private static readonly string Folder = Path.Combine(
+        public static readonly string Folder = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "VetClinic");
 
         public static string FilePath => Path.Combine(Folder, "data.json");
 
-        private static readonly JsonSerializerOptions Options = new JsonSerializerOptions
+        public static readonly JsonSerializerOptions Options = new JsonSerializerOptions
         {
             WriteIndented = true,
-            // щоб кирилиця, «+» та апостроф у файлі були читабельними (без \u-кодів)
-            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            // keeps Cyrillic text, "+" and apostrophes readable (no \u escapes)
+            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+            Converters =
+            {
+                new LenientEnumConverter<Species>(),
+                new LenientEnumConverter<Sex>()
+            }
         };
 
-        /// <summary>Завантажує дані. Якщо файлу ще немає — створює демонстраційні дані.</summary>
+        /// <summary>Loads the data. If the file does not exist yet, creates demo data.</summary>
         public static ClinicData Load()
         {
-            if (!File.Exists(FilePath))
+            ClinicData data;
+            if (File.Exists(FilePath))
             {
-                var seed = SeedData.Create();
-                Save(seed);
-                return seed;
+                string json = File.ReadAllText(FilePath);
+                data = JsonSerializer.Deserialize<ClinicData>(json, Options) ?? new ClinicData();
+            }
+            else
+            {
+                data = SeedData.Create();
+                Save(data);
             }
 
-            string json = File.ReadAllText(FilePath);
-            return JsonSerializer.Deserialize<ClinicData>(json, Options) ?? new ClinicData();
+            data.LinkReferences();
+            return data;
         }
 
         public static void Save(ClinicData data)
         {
             Directory.CreateDirectory(Folder);
-            // спочатку пишемо у тимчасовий файл, щоб не пошкодити дані при збої
-            string tmp = FilePath + ".tmp";
-            File.WriteAllText(tmp, JsonSerializer.Serialize(data, Options));
-            File.Copy(tmp, FilePath, true);
-            File.Delete(tmp);
+            // write to a temporary file first, so a failure cannot corrupt the existing data
+            string tempPath = FilePath + ".tmp";
+            File.WriteAllText(tempPath, JsonSerializer.Serialize(data, Options));
+            File.Copy(tempPath, FilePath, true);
+            File.Delete(tempPath);
         }
 
-        /// <summary>Зберігає копію пошкодженого файлу, щоб не втратити дані.</summary>
+        /// <summary>Keeps a copy of a file that could not be read, so the data is not lost.</summary>
         public static string BackupBrokenFile()
         {
-            string backup = Path.Combine(Folder, $"data_broken_{DateTime.Now:yyyyMMdd_HHmmss}.json");
-            File.Copy(FilePath, backup, true);
-            return backup;
+            string backupPath = Path.Combine(Folder, $"data_broken_{DateTime.Now:yyyyMMdd_HHmmss}.json");
+            File.Copy(FilePath, backupPath, true);
+            return backupPath;
         }
     }
 }

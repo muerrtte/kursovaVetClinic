@@ -1,9 +1,12 @@
 <Application x:Class="VetClinic.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             StartupUri="MainWindow.xaml">
+             xmlns:conv="clr-namespace:VetClinic.Converters">
     <Application.Resources>
-        <!-- Базові стилі (з ключами, щоб не впливати на елементи всередині шаблонів) -->
+        <conv:EnumTextConverter x:Key="EnumTextConverter"/>
+        <conv:AgeConverter x:Key="AgeConverter"/>
+
+        <!-- Base styles have keys, so they do not affect controls inside templates (e.g. DatePicker) -->
         <Style x:Key="BaseButton" TargetType="Button">
             <Setter Property="Margin" Value="6,0,0,0"/>
             <Setter Property="Padding" Value="12,4"/>

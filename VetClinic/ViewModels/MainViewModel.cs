@@ -7,33 +7,36 @@ using System.Text;
 using System.Windows.Data;
 using System.Windows.Input;
 using VetClinic.Data;
+using VetClinic.Localization;
 using VetClinic.Models;
 using VetClinic.Services;
 
 namespace VetClinic.ViewModels
 {
     /// <summary>
-    /// ViewModel головного вікна: містить колекції даних, фільтри, вибрані елементи
-    /// та команди для кнопок. Вікно MainWindow лише відображає ці дані через прив'язки.
+    /// ViewModel of the main window: holds the data collections, filters, selected items
+    /// and commands for the buttons. MainWindow only displays this data through bindings.
     /// </summary>
     public class MainViewModel : BaseViewModel
     {
         public const int ClientsTab = 0, PetsTab = 1, VisitsTab = 2, StatsTab = 3;
+        private const int TopDiagnosesCount = 5;
+        private const int StatsLabelWidth = 27;
 
         private readonly IDialogService _dialogs;
 
-        // ------------------------------------------------------------ колекції
+        // ------------------------------------------------------------ collections
 
         public ObservableCollection<Client> Clients { get; }
         public ObservableCollection<Pet> Pets { get; }
         public ObservableCollection<Visit> Visits { get; }
 
-        /// <summary>Представлення колекцій з фільтрацією та сортуванням (до них прив'язані таблиці).</summary>
+        /// <summary>Views of the collections with filtering and sorting (the tables are bound to them).</summary>
         public ICollectionView ClientsView { get; }
         public ICollectionView PetsView { get; }
         public ICollectionView VisitsView { get; }
 
-        // ------------------------------------------------------------ стан інтерфейсу
+        // ------------------------------------------------------------ interface state
 
         private Client _selectedClient;
         public Client SelectedClient { get => _selectedClient; set => SetField(ref _selectedClient, value); }
@@ -96,24 +99,30 @@ namespace VetClinic.ViewModels
         private string _statsText;
         public string StatsText { get => _statsText; private set => SetField(ref _statsText, value); }
 
-        // ------------------------------------------------------------ команди
+        public IReadOnlyList<Language> Languages => LanguageManager.Supported;
+
+        public Language SelectedLanguage
+        {
+            get => LanguageManager.Current;
+            set => LanguageManager.Change(value);
+        }
+
+        // ------------------------------------------------------------ commands
 
         public ICommand AddClientCommand { get; }
         public ICommand EditClientCommand { get; }
         public ICommand DeleteClientCommand { get; }
-
         public ICommand AddPetCommand { get; }
         public ICommand EditPetCommand { get; }
         public ICommand DeletePetCommand { get; }
         public ICommand BookVisitCommand { get; }
         public ICommand PetHistoryCommand { get; }
-
         public ICommand AddVisitCommand { get; }
         public ICommand EditVisitCommand { get; }
         public ICommand DeleteVisitCommand { get; }
         public ICommand MarkPaidCommand { get; }
 
-        // ------------------------------------------------------------ конструктор
+        // ------------------------------------------------------------ constructor
 
         public MainViewModel(IDialogService dialogs)
         {
@@ -123,7 +132,6 @@ namespace VetClinic.ViewModels
             Clients = new ObservableCollection<Client>(data.Clients);
             Pets = new ObservableCollection<Pet>(data.Pets);
             Visits = new ObservableCollection<Visit>(data.Visits);
-            LinkReferences();
 
             ClientsView = CreateView(Clients, FilterClient, nameof(Client.FullName), ListSortDirection.Ascending);
             PetsView = CreateView(Pets, FilterPet, nameof(Pet.Name), ListSortDirection.Ascending);
@@ -156,7 +164,7 @@ namespace VetClinic.ViewModels
             return view;
         }
 
-        // ------------------------------------------------------------ робота з даними
+        // ------------------------------------------------------------ data
 
         private ClinicData LoadData()
         {
@@ -166,23 +174,14 @@ namespace VetClinic.ViewModels
             }
             catch (Exception ex)
             {
-                string backup = "";
-                try { backup = DataStore.BackupBrokenFile(); } catch { /* копію зробити не вдалося */ }
-                _dialogs.Warning(
-                    "Не вдалося прочитати файл даних:\n" + ex.Message +
-                    (backup != "" ? "\n\nКопію файлу збережено як:\n" + backup : "") +
-                    "\n\nПрограма запуститься з порожньою базою.");
+                string backupPath = "";
+                try { backupPath = DataStore.BackupBrokenFile(); } catch { /* the copy could not be made */ }
+
+                string message = Loc.Format("Message_LoadFailed", ex.Message);
+                if (backupPath != "") message += Loc.Format("Message_BackupSaved", backupPath);
+                _dialogs.ShowWarning(message + Loc.Get("Message_StartEmpty"));
                 return new ClinicData();
             }
-        }
-
-        /// <summary>Відновлює посилання між об'єктами за їхніми Id після завантаження з файлу.</summary>
-        private void LinkReferences()
-        {
-            foreach (Pet p in Pets)
-                p.Client = Clients.FirstOrDefault(c => c.Id == p.ClientId);
-            foreach (Visit v in Visits)
-                v.Pet = Pets.FirstOrDefault(p => p.Id == v.PetId);
         }
 
         public void SaveAll()
@@ -198,12 +197,12 @@ namespace VetClinic.ViewModels
             }
             catch (Exception ex)
             {
-                _dialogs.Error("Не вдалося зберегти дані:\n" + ex.Message);
+                _dialogs.ShowError(Loc.Format("Message_SaveFailed", ex.Message));
             }
         }
 
-        /// <summary>Викликається після будь-якої зміни: оновлює таблиці та зберігає файл.</summary>
-        private void Changed()
+        /// <summary>Called after every change: refreshes the tables and saves the file.</summary>
+        private void OnDataChanged()
         {
             ClientsView.Refresh();
             PetsView.Refresh();
@@ -217,114 +216,122 @@ namespace VetClinic.ViewModels
         private void UpdateStatus()
         {
             int today = Visits.Count(v => v.Date.Date == DateTime.Today);
-            StatusText = $"Власників: {Clients.Count}   |   Тварин: {Pets.Count}   |   Прийомів: {Visits.Count}" +
-                         $"   |   Сьогодні: {today}   |   Файл даних: {DataStore.FilePath}";
+            StatusText = Loc.Format("Status_Summary", Clients.Count, Pets.Count, Visits.Count, today, DataStore.FilePath);
         }
 
-        // ------------------------------------------------------------ фільтри
+        // ------------------------------------------------------------ filters
 
-        private static bool Has(string source, string query) =>
+        private static bool Contains(string source, string query) =>
             !string.IsNullOrEmpty(source) &&
             source.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0;
 
         private bool FilterClient(object item)
         {
-            string q = ClientSearch.Trim();
-            if (q.Length == 0) return true;
-            var c = (Client)item;
-            return Has(c.FullName, q) || Has(c.Phone, q) || Has(c.Address, q) || Has(c.Email, q);
+            string query = ClientSearch.Trim();
+            if (query.Length == 0) return true;
+            var client = (Client)item;
+            return Contains(client.FullName, query) || Contains(client.Phone, query) ||
+                   Contains(client.Address, query) || Contains(client.Email, query);
         }
 
         private bool FilterPet(object item)
         {
-            string q = PetSearch.Trim();
-            if (q.Length == 0) return true;
-            var p = (Pet)item;
-            return Has(p.Name, q) || Has(p.Species, q) || Has(p.Breed, q) ||
-                   Has(p.Client?.FullName, q) || Has(p.Client?.Phone, q);
+            string query = PetSearch.Trim();
+            if (query.Length == 0) return true;
+            var pet = (Pet)item;
+            return Contains(pet.Name, query) || Contains(Loc.EnumText(pet.Species), query) ||
+                   Contains(pet.Breed, query) || Contains(pet.Client?.FullName, query) ||
+                   Contains(pet.Client?.Phone, query);
         }
 
         private bool FilterVisit(object item)
         {
-            var v = (Visit)item;
-            if (OnlyToday && v.Date.Date != DateTime.Today) return false;
-            if (OnlyUnpaid && v.IsPaid) return false;
+            var visit = (Visit)item;
+            if (OnlyToday && visit.Date.Date != DateTime.Today) return false;
+            if (OnlyUnpaid && visit.IsPaid) return false;
 
-            string q = VisitSearch.Trim();
-            if (q.Length == 0) return true;
-            return Has(v.Pet?.Name, q) || Has(v.Pet?.Client?.FullName, q) || Has(v.Doctor, q) ||
-                   Has(v.Complaint, q) || Has(v.Diagnosis, q);
+            string query = VisitSearch.Trim();
+            if (query.Length == 0) return true;
+            return Contains(visit.Pet?.Name, query) || Contains(visit.Pet?.Client?.FullName, query) ||
+                   Contains(visit.Doctor, query) || Contains(visit.Complaint, query) ||
+                   Contains(visit.Diagnosis, query);
         }
 
-        // ------------------------------------------------------------ власники
+        // ------------------------------------------------------------ owners
 
         private void AddClient()
         {
-            var c = new Client();
-            if (!_dialogs.EditClient(c)) return;
-            c.Id = NextId(Clients.Select(x => x.Id));
-            Clients.Add(c);
-            Changed();
-            SelectedClient = c;
+            var client = new Client();
+            if (!_dialogs.EditClient(client)) return;
+
+            client.Id = NextId(Clients.Select(c => c.Id));
+            Clients.Add(client);
+            OnDataChanged();
+            SelectedClient = client;
         }
 
         private void EditClient()
         {
-            if (_dialogs.EditClient(SelectedClient)) Changed();
+            if (_dialogs.EditClient(SelectedClient)) OnDataChanged();
         }
 
         private void DeleteClient()
         {
-            Client c = SelectedClient;
-            List<Pet> pets = Pets.Where(p => p.ClientId == c.Id).ToList();
-            string msg = $"Видалити власника «{c.FullName}»?";
-            if (pets.Count > 0)
-                msg += $"\n\nРазом з ним буде видалено тварин: {pets.Count} " +
-                       $"({string.Join(", ", pets.Select(p => p.Name))}) та всі їхні прийоми.";
-            if (!_dialogs.Confirm(msg)) return;
+            Client client = SelectedClient;
+            List<Pet> pets = client.Pets.ToList();
 
-            foreach (Pet p in pets) RemovePet(p);
-            Clients.Remove(c);
-            Changed();
+            string message = Loc.Format("Confirm_DeleteClient", client.FullName);
+            if (pets.Count > 0)
+                message += Loc.Format("Confirm_DeleteClientPets", pets.Count, string.Join(", ", pets.Select(p => p.Name)));
+            if (!_dialogs.Confirm(message)) return;
+
+            foreach (Pet pet in pets) RemovePet(pet);
+            Clients.Remove(client);
+            OnDataChanged();
         }
 
-        // ------------------------------------------------------------ тварини
+        // ------------------------------------------------------------ pets
 
         private void AddPet()
         {
-            if (Clients.Count == 0) { _dialogs.Info("Спочатку додайте хоча б одного власника."); return; }
+            if (Clients.Count == 0)
+            {
+                _dialogs.ShowInfo(Loc.Get("Message_AddClientFirst"));
+                return;
+            }
 
-            var p = new Pet { Client = SelectedClient };
-            if (!_dialogs.EditPet(p, Clients)) return;
-            p.Id = NextId(Pets.Select(x => x.Id));
-            Pets.Add(p);
-            Changed();
-            SelectedPet = p;
+            var pet = new Pet();
+            if (!_dialogs.EditPet(pet, Clients, SelectedClient)) return;
+
+            pet.Id = NextId(Pets.Select(p => p.Id));
+            Pets.Add(pet);
+            OnDataChanged();
+            SelectedPet = pet;
         }
 
         private void EditPet()
         {
-            if (_dialogs.EditPet(SelectedPet, Clients)) Changed();
+            if (_dialogs.EditPet(SelectedPet, Clients, null)) OnDataChanged();
         }
 
         private void DeletePet()
         {
-            Pet p = SelectedPet;
-            int count = Visits.Count(v => v.PetId == p.Id);
-            string msg = $"Видалити тварину «{p.Name}»?";
-            if (count > 0) msg += $"\n\nТакож буде видалено історію прийомів ({count}).";
-            if (!_dialogs.Confirm(msg)) return;
+            Pet pet = SelectedPet;
+            string message = Loc.Format("Confirm_DeletePet", pet.Name);
+            if (pet.Visits.Count > 0) message += Loc.Format("Confirm_DeletePetVisits", pet.Visits.Count);
+            if (!_dialogs.Confirm(message)) return;
 
-            RemovePet(p);
-            Changed();
+            RemovePet(pet);
+            OnDataChanged();
         }
 
-        /// <summary>Видаляє тварину разом з усіма її прийомами (каскадне видалення).</summary>
-        private void RemovePet(Pet p)
+        /// <summary>Removes a pet together with all its visits (cascade delete).</summary>
+        private void RemovePet(Pet pet)
         {
-            foreach (Visit v in Visits.Where(v => v.PetId == p.Id).ToList())
-                Visits.Remove(v);
-            Pets.Remove(p);
+            foreach (Visit visit in pet.Visits.ToList())
+                RemoveVisit(visit);
+            pet.SetOwner(null);
+            Pets.Remove(pet);
         }
 
         private void ShowPetHistory()
@@ -335,93 +342,104 @@ namespace VetClinic.ViewModels
             SelectedTab = VisitsTab;
         }
 
-        // ------------------------------------------------------------ прийоми
+        // ------------------------------------------------------------ visits
 
         private void AddVisit(Pet pet)
         {
-            if (Pets.Count == 0) { _dialogs.Info("Спочатку додайте хоча б одну тварину."); return; }
-
-            var v = new Visit
+            if (Pets.Count == 0)
             {
-                Pet = pet,
-                Date = DateTime.Today.AddHours(Math.Min(DateTime.Now.Hour + 1, 23))
-            };
-            if (!_dialogs.EditVisit(v, Pets, Doctors())) return;
-            v.Id = NextId(Visits.Select(x => x.Id));
-            Visits.Add(v);
-            Changed();
-            SelectedVisit = v;
+                _dialogs.ShowInfo(Loc.Get("Message_AddPetFirst"));
+                return;
+            }
+
+            var visit = new Visit { Date = DateTime.Today.AddHours(Math.Min(DateTime.Now.Hour + 1, 23)) };
+            if (!_dialogs.EditVisit(visit, Pets, GetDoctors(), pet)) return;
+
+            visit.Id = NextId(Visits.Select(v => v.Id));
+            Visits.Add(visit);
+            OnDataChanged();
+            SelectedVisit = visit;
         }
 
         private void EditVisit()
         {
-            if (_dialogs.EditVisit(SelectedVisit, Pets, Doctors())) Changed();
+            if (_dialogs.EditVisit(SelectedVisit, Pets, GetDoctors(), null)) OnDataChanged();
         }
 
         private void DeleteVisit()
         {
-            Visit v = SelectedVisit;
-            if (!_dialogs.Confirm($"Видалити прийом від {v.Date:dd.MM.yyyy HH:mm} ({v.Pet?.Name})?")) return;
-            Visits.Remove(v);
-            Changed();
+            Visit visit = SelectedVisit;
+            if (!_dialogs.Confirm(Loc.Format("Confirm_DeleteVisit", visit.Date, visit.Pet?.Name))) return;
+
+            RemoveVisit(visit);
+            OnDataChanged();
+        }
+
+        private void RemoveVisit(Visit visit)
+        {
+            visit.SetPet(null);
+            Visits.Remove(visit);
         }
 
         private void MarkPaid()
         {
             SelectedVisit.IsPaid = true;
-            Changed();
+            OnDataChanged();
         }
 
-        /// <summary>Список лікарів, які вже є у прийомах (для підказки у полі «Лікар»).</summary>
-        private List<string> Doctors() =>
+        /// <summary>Doctors that already appear in the visits (suggestions for the "Doctor" field).</summary>
+        private List<string> GetDoctors() =>
             Visits.Select(v => v.Doctor)
                   .Where(d => !string.IsNullOrWhiteSpace(d))
                   .Distinct()
                   .OrderBy(d => d)
                   .ToList();
 
-        // ------------------------------------------------------------ статистика
+        // ------------------------------------------------------------ statistics
 
         private string BuildStats()
         {
             var sb = new StringBuilder();
             DateTime monthStart = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            string notSpecified = Loc.Get("Stats_NotSpecified");
 
-            sb.AppendLine("ЗАГАЛЬНІ ПОКАЗНИКИ");
-            sb.AppendLine($"  Власників:                 {Clients.Count}");
-            sb.AppendLine($"  Тварин:                    {Pets.Count}");
-            sb.AppendLine($"  Прийомів усього:           {Visits.Count}");
-            sb.AppendLine($"  Прийомів цього місяця:     {Visits.Count(v => v.Date >= monthStart)}");
-            sb.AppendLine($"  Прийомів сьогодні:         {Visits.Count(v => v.Date.Date == DateTime.Today)}");
+            void Line(string labelKey, object value, string format = "") =>
+                sb.AppendLine(string.Format("  {0," + -StatsLabelWidth + "}{1" + format + "}", Loc.Get(labelKey), value));
+
+            sb.AppendLine(Loc.Get("Stats_General"));
+            Line("Stats_Owners", Clients.Count);
+            Line("Stats_Pets", Pets.Count);
+            Line("Stats_VisitsTotal", Visits.Count);
+            Line("Stats_VisitsMonth", Visits.Count(v => v.Date >= monthStart));
+            Line("Stats_VisitsToday", Visits.Count(v => v.Date.Date == DateTime.Today));
             sb.AppendLine();
 
-            sb.AppendLine("ФІНАНСИ, грн");
-            sb.AppendLine($"  Оплачено всього:           {Visits.Where(v => v.IsPaid).Sum(v => v.Cost),12:N2}");
-            sb.AppendLine($"  Оплачено цього місяця:     {Visits.Where(v => v.IsPaid && v.Date >= monthStart).Sum(v => v.Cost),12:N2}");
-            sb.AppendLine($"  Очікує оплати:             {Visits.Where(v => !v.IsPaid).Sum(v => v.Cost),12:N2}");
+            sb.AppendLine(Loc.Get("Stats_Finance"));
+            Line("Stats_PaidTotal", Visits.Where(v => v.IsPaid).Sum(v => v.Cost), ",12:N2");
+            Line("Stats_PaidMonth", Visits.Where(v => v.IsPaid && v.Date >= monthStart).Sum(v => v.Cost), ",12:N2");
+            Line("Stats_Unpaid", Visits.Where(v => !v.IsPaid).Sum(v => v.Cost), ",12:N2");
             sb.AppendLine();
 
-            sb.AppendLine("ТВАРИНИ ЗА ВИДАМИ");
-            foreach (var g in Pets.GroupBy(p => string.IsNullOrWhiteSpace(p.Species) ? "(не вказано)" : p.Species)
-                                  .OrderByDescending(g => g.Count()))
-                sb.AppendLine($"  {g.Key,-26} {g.Count()}");
+            sb.AppendLine(Loc.Get("Stats_BySpecies"));
+            foreach (var group in Pets.GroupBy(p => p.Species).OrderByDescending(g => g.Count()))
+                sb.AppendLine($"  {Loc.EnumText(group.Key),-StatsLabelWidth}{group.Count()}");
             sb.AppendLine();
 
-            sb.AppendLine("ПРИЙОМИ ЗА ЛІКАРЯМИ");
-            foreach (var g in Visits.GroupBy(v => string.IsNullOrWhiteSpace(v.Doctor) ? "(не вказано)" : v.Doctor)
-                                    .OrderByDescending(g => g.Count()))
-                sb.AppendLine($"  {g.Key,-26} {g.Count(),4}   на суму {g.Sum(v => v.Cost),10:N2}");
+            sb.AppendLine(Loc.Get("Stats_ByDoctor"));
+            foreach (var group in Visits.GroupBy(v => string.IsNullOrWhiteSpace(v.Doctor) ? notSpecified : v.Doctor)
+                                        .OrderByDescending(g => g.Count()))
+                sb.AppendLine($"  {group.Key,-StatsLabelWidth}{group.Count(),4}   {Loc.Get("Stats_Amount")} {group.Sum(v => v.Cost),10:N2}");
             sb.AppendLine();
 
-            sb.AppendLine("НАЙЧАСТІШІ ДІАГНОЗИ");
+            sb.AppendLine(Loc.Get("Stats_TopDiagnoses"));
             var diagnoses = Visits.Where(v => !string.IsNullOrWhiteSpace(v.Diagnosis))
                                   .GroupBy(v => v.Diagnosis.Trim())
                                   .OrderByDescending(g => g.Count())
-                                  .Take(5)
+                                  .Take(TopDiagnosesCount)
                                   .ToList();
-            if (diagnoses.Count == 0) sb.AppendLine("  немає даних");
-            foreach (var g in diagnoses)
-                sb.AppendLine($"  {g.Key,-26} {g.Count()}");
+            if (diagnoses.Count == 0) sb.AppendLine("  " + Loc.Get("Stats_NoData"));
+            foreach (var group in diagnoses)
+                sb.AppendLine($"  {group.Key,-StatsLabelWidth}{group.Count()}");
 
             return sb.ToString();
         }

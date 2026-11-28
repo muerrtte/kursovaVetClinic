@@ -1,7 +1,8 @@
 <Window x:Class="VetClinic.Views.PetWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Тварина" Width="480" SizeToContent="Height"
+        xmlns:loc="clr-namespace:VetClinic.Localization"
+        Width="480" SizeToContent="Height"
         ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
     <Window.Resources>
         <Style TargetType="Button" BasedOn="{StaticResource BaseButton}"/>
@@ -31,35 +32,37 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="Кличка *" Style="{StaticResource FieldLabel}"/>
-        <TextBox Grid.Row="0" Grid.Column="1" x:Name="NameBox"/>
+        <TextBlock Grid.Row="0" Text="{loc:Loc Field_PetName}" Style="{StaticResource FieldLabel}"/>
+        <TextBox Grid.Row="0" Grid.Column="1" x:Name="NameTextBox"/>
 
-        <TextBlock Grid.Row="1" Text="Вид *" Style="{StaticResource FieldLabel}"/>
-        <ComboBox Grid.Row="1" Grid.Column="1" x:Name="SpeciesBox" IsEditable="True"/>
+        <TextBlock Grid.Row="1" Text="{loc:Loc Field_Species}" Style="{StaticResource FieldLabel}"/>
+        <ComboBox Grid.Row="1" Grid.Column="1" x:Name="SpeciesComboBox"
+                  DisplayMemberPath="Value" SelectedValuePath="Key"/>
 
-        <TextBlock Grid.Row="2" Text="Порода" Style="{StaticResource FieldLabel}"/>
-        <TextBox Grid.Row="2" Grid.Column="1" x:Name="BreedBox"/>
+        <TextBlock Grid.Row="2" Text="{loc:Loc Field_Breed}" Style="{StaticResource FieldLabel}"/>
+        <TextBox Grid.Row="2" Grid.Column="1" x:Name="BreedTextBox"/>
 
-        <TextBlock Grid.Row="3" Text="Стать" Style="{StaticResource FieldLabel}"/>
-        <ComboBox Grid.Row="3" Grid.Column="1" x:Name="SexBox"/>
+        <TextBlock Grid.Row="3" Text="{loc:Loc Field_Sex}" Style="{StaticResource FieldLabel}"/>
+        <ComboBox Grid.Row="3" Grid.Column="1" x:Name="SexComboBox"
+                  DisplayMemberPath="Value" SelectedValuePath="Key"/>
 
-        <TextBlock Grid.Row="4" Text="Дата народження" Style="{StaticResource FieldLabel}"/>
-        <DatePicker Grid.Row="4" Grid.Column="1" x:Name="BirthBox"/>
+        <TextBlock Grid.Row="4" Text="{loc:Loc Field_BirthDate}" Style="{StaticResource FieldLabel}"/>
+        <DatePicker Grid.Row="4" Grid.Column="1" x:Name="BirthDatePicker"/>
 
-        <TextBlock Grid.Row="5" Text="Вага, кг" Style="{StaticResource FieldLabel}"/>
-        <TextBox Grid.Row="5" Grid.Column="1" x:Name="WeightBox"/>
+        <TextBlock Grid.Row="5" Text="{loc:Loc Field_Weight}" Style="{StaticResource FieldLabel}"/>
+        <TextBox Grid.Row="5" Grid.Column="1" x:Name="WeightTextBox"/>
 
-        <TextBlock Grid.Row="6" Text="Власник *" Style="{StaticResource FieldLabel}"/>
-        <ComboBox Grid.Row="6" Grid.Column="1" x:Name="ClientBox"/>
+        <TextBlock Grid.Row="6" Text="{loc:Loc Field_Owner}" Style="{StaticResource FieldLabel}"/>
+        <ComboBox Grid.Row="6" Grid.Column="1" x:Name="OwnerComboBox"/>
 
-        <TextBlock Grid.Row="7" Text="Примітки" Style="{StaticResource FieldLabel}" VerticalAlignment="Top"/>
-        <TextBox Grid.Row="7" Grid.Column="1" x:Name="NotesBox" Height="60"
+        <TextBlock Grid.Row="7" Text="{loc:Loc Field_Notes}" Style="{StaticResource FieldLabel}" VerticalAlignment="Top"/>
+        <TextBox Grid.Row="7" Grid.Column="1" x:Name="NotesTextBox" Height="60"
                  TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
 
         <StackPanel Grid.Row="8" Grid.ColumnSpan="2" Orientation="Horizontal"
                     HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button Content="Зберегти" IsDefault="True" Click="Save_Click"/>
-            <Button Content="Скасувати" IsCancel="True"/>
+            <Button Content="{loc:Loc Button_Save}" IsDefault="True" Click="SaveButton_Click"/>
+            <Button Content="{loc:Loc Button_Cancel}" IsCancel="True"/>
         </StackPanel>
     </Grid>
 </Window>

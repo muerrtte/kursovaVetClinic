@@ -2,7 +2,6 @@
 
 Курсова робота, тема №14: «Розробка програми для обліку пацієнтів ветеринарної клініки».
 
-
 ## Можливості
 - **Власники**: додавання, редагування, видалення (каскадно з тваринами та прийомами), пошук.
 - **Тварини**: кличка, вид, порода, стать, дата народження (вік рахується автоматично), вага, власник, примітки.
@@ -13,6 +12,7 @@
 - Сортування по кліку на заголовок стовпця, редагування подвійним кліком.
 - Перевірка введених даних (обов'язкові поля, телефон, e-mail, числа, дати).
 - Дані автоматично зберігаються у `%AppData%\VetClinic\data.json`; при першому запуску створюються демо-дані.
+- Інтерфейс українською та англійською мовами, перемикач «Мова» у рядку стану (вибір запам'ятовується).
 
 ## Завантаження
 Готову програму можна завантажити в розділі [Releases](https://github.com/muerrtte/kursovaVetClinic/releases/latest):
@@ -31,10 +31,17 @@
 ## Структура (патерн MVVM)
 ```
 VetClinic/
-  Models/      Client, Pet, Visit — класи предметної області
-  Data/        ClinicData (контейнер), DataStore (JSON), SeedData (демо), Parse (числа)
-  ViewModels/  MainViewModel (логіка головного вікна), BaseViewModel, RelayCommand
-  Services/    IDialogService, DialogService — відкриття вікон і повідомлень
-  Views/       ClientWindow, PetWindow, VisitWindow — діалоги редагування
-  MainWindow   головне вікно з вкладками (прив'язки до MainViewModel)
+  Models/        Client, Pet, Visit — класи предметної області; Species, Sex — переліки (enum)
+  Data/          ClinicData (контейнер і відновлення зв'язків), DataStore (JSON), SeedData (демо),
+                 SettingsStore (налаштування), NumberParser (числа), LenientEnumConverter (JSON enum)
+  ViewModels/    MainViewModel (логіка головного вікна), BaseViewModel, RelayCommand
+  Services/      IDialogService, DialogService — відкриття вікон і повідомлень
+  Views/         ClientWindow, PetWindow, VisitWindow — діалоги редагування
+  Localization/  Loc, LocExtension, LanguageManager — локалізація інтерфейсу
+  Converters/    EnumTextConverter, AgeConverter — відображення значень у таблицях
+  Resources/     Strings.resx (англійська), Strings.uk.resx (українська)
+  MainWindow     головне вікно з вкладками (прив'язки до MainViewModel)
 ```
+
+У файлі даних зв'язки зберігаються лише через ідентифікатори (`Pet.ClientId`, `Visit.PetId`).
+Після завантаження відновлюються посилання в обидва боки: `Pet.Client` ↔ `Client.Pets`, `Visit.Pet` ↔ `Pet.Visits`.
